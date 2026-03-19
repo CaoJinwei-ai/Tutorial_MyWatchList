@@ -1,0 +1,181 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 导航栏样式 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar h1 {
+    color: #333;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #666;
+    font-size: 16px;
+}
+
+.nav-links a.active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* 搜索区域样式 */
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#search-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+#search-btn {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#search-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 电影列表样式（纵向排列卡片，卡片间有间距+分割线） */
+.movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* 取消默认间距，用边框做分割 */
+}
+
+/* 单个电影卡片样式（核心：左右布局） */
+.movie-card {
+    display: flex;
+    gap: 25px;
+    background-color: white;
+    padding: 20px;
+    border-bottom: 1px solid #eee; /* 卡片底部分割线 */
+}
+
+/* 电影封面（固定宽度，避免变形） */
+.movie-poster {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0; /* 防止封面被压缩 */
+}
+
+/* 电影信息区域（右侧，按要求排版） */
+.movie-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 第一行：标题 */
+.movie-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+/* 第二行：时长+演员+收藏按钮（横向排列） */
+.movie-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #666;
+    font-size: 14px;
+    flex-wrap: wrap; /* 适配小屏幕 */
+}
+
+.movie-runtime, .movie-actors {
+    white-space: nowrap; /* 防止换行 */
+}
+
+/* 收藏按钮（第二行右侧） */
+.favorite-btn {
+    margin-left: auto; /* 按钮靠右 */
+    padding: 8px 16px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.favorite-btn:hover {
+    background-color: #218838;
+}
+
+/* 第三行：简介 */
+.movie-plot {
+    color: #444;
+    line-height: 1.6;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* 空列表提示 */
+.empty-message {
+    text-align: center;
+    color: #666;
+    font-size: 18px;
+    padding: 40px 0;
+}
+
+/* 响应式适配（手机端） */
+@media (max-width: 768px) {
+    .movie-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .movie-poster {
+        width: 100px;
+        height: 150px;
+    }
+
+    .movie-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .favorite-btn {
+        margin-left: 0;
+        align-self: flex-start;
+    }
+}

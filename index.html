@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search</title>
+    <!-- 引入通用样式 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏：切换页面 -->
+    <nav class="navbar">
+        <h1>Movie Finder</h1>
+        <div class="nav-links">
+            <a href="index.html" class="active">搜索影片</a>
+            <a href="watchlist.html">我的收藏</a>
+        </div>
+    </nav>
+
+    <!-- 搜索区域 -->
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="输入影片关键字搜索...">
+        <button id="search-btn">搜索</button>
+    </div>
+
+    <!-- 搜索结果列表 -->
+    <div id="movie-results" class="movie-list"></div>
+
+    <!-- 引入JS逻辑 -->
+    <script src="index.js"></script>
+</body>
+</html>
